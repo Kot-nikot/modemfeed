@@ -8,7 +8,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=qminfo
-PKG_VERSION=0.0.3
+PKG_VERSION=0.0.4
 PKG_RELEASE:=2
 
 include $(INCLUDE_DIR)/package.mk
@@ -23,6 +23,10 @@ endef
 
 define Package/$(PKG_NAME)/description
 	QMI info
+endef
+
+define Build/Compile
+	$(TARGET_CC) $(TARGET_CFLAGS) -o $(PKG_BUILD_DIR)/qminfo $(PKG_BUILD_DIR)/qminfo.c $(TARGET_LDFLAGS) -lqmi
 endef
 
 define Package/$(PKG_NAME)/install
