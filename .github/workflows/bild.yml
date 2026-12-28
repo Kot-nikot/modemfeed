@@ -5,7 +5,7 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
-  workflow_dispatch:  # Ручной запуск
+  workflow_dispatch:
 
 jobs:
   build:
@@ -26,15 +26,11 @@ jobs:
       - name: Сборка через OpenWrt SDK
         uses: openwrt/gh-action-sdk@v11
         env:
-          # Версия SDK: архитектура + версия OpenWrt
           ARCH: aarch64_cortex-a53-25.12.2
-          # Текущий репозиторий как feed
           FEED_DIR: ${{ github.workspace }}
           FEEDNAME: modemfeed
-          # Собираем только qminfo
-          PACKAGES: qminfo
-          # Игнорировать ошибки отдельных пакетов
-          IGNORE_ERRORS: 1
+          PACKAGES: packages/utils/qminfo
+          IGNORE_ERRORS: 0
 
       - name: Загрузка артефактов
         uses: actions/upload-artifact@v4
