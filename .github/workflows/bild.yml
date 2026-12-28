@@ -1,0 +1,45 @@
+name: Сборка пакетов OpenWrt
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:  # Ручной запуск
+
+jobs:
+  build:
+    name: Сборка ${{ matrix.arch }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        arch:
+          - aarch64_cortex-a53
+
+    steps:
+      - name: Получение кода
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Сборка через OpenWrt SDK
+        uses: openwrt/gh-action-sdk@v11
+        env:
+          # Версия SDK: архитектура + версия OpenWrt
+          ARCH: aarch64_cortex-a53-25.12.2
+          # Текущий репозиторий как feed
+          FEED_DIR: ${{ github.workspace }}
+          FEEDNAME: modemfeed
+          # Собираем только qminfo
+          PACKAGES: qminfo
+          # Игнорировать ошибки отдельных пакетов
+          IGNORE_ERRORS: 1
+
+      - name: Загрузка артефактов
+        uses: actions/upload-artifact@v4
+        with:
+          name: packages-aarch64_cortex-a53
+          path: bin/packages/aarch64_cortex-a53/modemfeed/*.apk
+          if-no-files-found: warn
+          retention-days: 7
