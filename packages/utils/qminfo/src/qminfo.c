@@ -1211,10 +1211,6 @@ static void try_open_device(void)
         (GAsyncReadyCallback)on_device_open, NULL);
 }
 
-    qmi_device_open(device, flags, 15, NULL,
-        (GAsyncReadyCallback)on_device_open, NULL);
-}
-
 static void on_device_new(GObject *src, GAsyncResult *res, gpointer ud)
 {
     (void)src; (void)ud;
