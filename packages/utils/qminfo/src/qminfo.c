@@ -1203,14 +1203,13 @@ static void try_open_device(void)
     if (mbim) {
         flags |= QMI_DEVICE_OPEN_FLAGS_MBIM;
     } else {
-        const char *fmt = g_getenv("QMINFO_DATA_FORMAT");
-        if (fmt && g_ascii_strcasecmp(fmt, "802-3") == 0) {
-            flags |= QMI_DEVICE_OPEN_FLAGS_NET_802_3 |
-                     QMI_DEVICE_OPEN_FLAGS_NET_NO_QOS_HEADER;
-        } else {
-            flags |= QMI_DEVICE_OPEN_FLAGS_NET_RAW_IP;
-        }
+        flags |= QMI_DEVICE_OPEN_FLAGS_NET_RAW_IP |
+                 QMI_DEVICE_OPEN_FLAGS_NET_NO_QOS_HEADER;
     }
+
+    qmi_device_open(device, flags, 15, NULL,
+        (GAsyncReadyCallback)on_device_open, NULL);
+}
 
     qmi_device_open(device, flags, 15, NULL,
         (GAsyncReadyCallback)on_device_open, NULL);
