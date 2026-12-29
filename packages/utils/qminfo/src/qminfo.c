@@ -1202,10 +1202,8 @@ static void try_open_device(void)
 
     if (mbim) {
         flags |= QMI_DEVICE_OPEN_FLAGS_MBIM;
-    } else {
-        flags |= QMI_DEVICE_OPEN_FLAGS_NET_RAW_IP |
-                 QMI_DEVICE_OPEN_FLAGS_NET_NO_QOS_HEADER;
     }
+    /* native QMI: only PROXY, do not touch data format */
 
     qmi_device_open(device, flags, 15, NULL,
         (GAsyncReadyCallback)on_device_open, NULL);
