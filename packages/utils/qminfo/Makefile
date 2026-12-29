@@ -25,10 +25,6 @@ define Package/$(PKG_NAME)/description
 	QMI info
 endef
 
-define Build/Compile
-	$(TARGET_CC) $(TARGET_CFLAGS) -o $(PKG_BUILD_DIR)/qminfo $(PKG_BUILD_DIR)/qminfo.c $(TARGET_LDFLAGS) -lqmi
-endef
-
 define Package/$(PKG_NAME)/install
 	$(INSTALL_DIR) $(1)/usr/bin
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/$(PKG_NAME) $(1)/usr/bin/
